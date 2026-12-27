@@ -10,6 +10,7 @@ import "./styles/base.css";
 import "./styles/demos.css";
 import "./styles/home.css";
 import "./styles/motion.css";
+import "./styles/ring.css";
 import "./styles/sections.css";
 import "@/themes/neo-swiss.css";
 

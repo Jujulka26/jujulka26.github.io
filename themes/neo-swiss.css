@@ -71,7 +71,7 @@
 [data-theme="neo-swiss"] .scene > .wrap { isolation: isolate; }
 [data-theme="neo-swiss"] .scene .wall { display: none; }
 [data-theme="neo-swiss"] .stage, [data-theme="neo-swiss"] .stage.swipe-stage { position: relative; overflow: visible; background: var(--panel); border: var(--edge); box-shadow: none; }
-[data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { content: ""; position: absolute; z-index: -1; inset: 20px -22px -22px 20px; background: var(--colour); background-blend-mode: overlay; border: var(--edge); }
+[data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { content: ""; position: absolute; z-index: -1; --deep: 20px; inset: 20px -22px -22px 20px; clip-path: polygon(calc(100% - var(--deep)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - var(--deep)), calc(100% - var(--deep)) calc(100% - var(--deep))); background: var(--colour); background-blend-mode: overlay; border: var(--edge); } /* only the part that sticks out, so it never shows through the demo while it moves */
 /* PawPal is the other way around: it stands on the colour and throws a black shadow */
 [data-theme="neo-swiss"] .stage.swipe-stage { padding: clamp(16px, 2.2vw, 30px); background: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour-up.webp") 0 0 / 100% 100%; background-blend-mode: overlay; }
 [data-theme="neo-swiss"] .stage.swipe-stage::before { background: var(--ink); }
@@ -108,6 +108,17 @@
 [data-theme="neo-swiss"] .cover.drawn { background: var(--panel); }
 [data-theme="neo-swiss"] .more-projects a:hover .cover { box-shadow: 10px 10px 0 var(--pink); }
 [data-theme="neo-swiss"] .cover::after, [data-theme="neo-swiss"] .more-projects a:hover .cover::after { box-shadow: none; }
+
+/* All projects: a black band, and lime for the place you are at */
+[data-theme="neo-swiss"] .ring { --background: var(--ink); --text: var(--paper); --accent: var(--lime); --text-card: var(--ink); }
+[data-theme="neo-swiss"] .ring h2 { color: var(--text); }
+[data-theme="neo-swiss"] .ring .text-link:hover { color: var(--lime); }
+[data-theme="neo-swiss"] .ring-name { font-family: var(--display-font); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; }
+[data-theme="neo-swiss"] .ring-here { background: var(--lime); color: #0d0d0c; }
+/* No picture stands on white. They use dark green, deep pink or the colour, the same in Light and Dark. */
+[data-theme="neo-swiss"] .ring-picture.fan { --control: #fbfaf7; --text-soft: #fbfaf7; --panel: #063325; background: var(--panel); }
+[data-theme="neo-swiss"] .ring-picture.fan .blades { fill: var(--pink); }
+[data-theme="neo-swiss"] .ring-picture.game { --control: #fbfaf7; --text-soft: #0d0d0c; background: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour-up.webp") 0 0 / 100% 100%; background-blend-mode: overlay; }
 
 /* The end: a building, with the words on a sheet of paper */
 [data-theme="neo-swiss"] .contact { isolation: isolate; padding: 5.5rem 1.25rem 6rem; background: url("./neo-swiss/building.webp") 50% 40% / cover; border-top: var(--edge); }
@@ -147,7 +158,7 @@
   [data-theme="neo-swiss"] .contact .wrap { padding: 2rem 1.3rem; }
   [data-theme="neo-swiss"] .contact .btn { padding: 0 0.95rem; }
   [data-theme="neo-swiss"] .contact .actions { gap: 0.5rem; }
-  [data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { inset: 12px -12px -12px 12px; }
+  [data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { --deep: 10px; inset: 12px -12px -12px 12px; }
 }
 @media (max-width: 900px) and (max-height: 700px) {
   /* A very small phone has room for the words only */
@@ -180,3 +191,4 @@
 /* The one black page part becomes a lighter grey, so it still stands apart */
 [data-theme="neo-swiss"][data-mode="dark"] .scene.wide:not(.opening) { --background: #2b2b28; --text: var(--ink); --text-soft: #cfcec6; --button: var(--ink); --on-button: var(--paper); background: var(--background); }
 [data-theme="neo-swiss"][data-mode="dark"] .scene.wide .stage { --text-soft: #cfcec6; }
+[data-theme="neo-swiss"][data-mode="dark"] .ring { --background: #2b2b28; --text: var(--ink); }

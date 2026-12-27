@@ -44,7 +44,7 @@ export const highlightSchema = z
   })
   .refine((h) => h.picture || h.facts, "Needs a picture, facts or both");
 
-/** A result worth more room, only where a project has one: a few words, then a table, bars or a few outcomes. `strong` is the table row to notice, counted from 0. */
+/** A part worth more room, such as a result or the purpose: a few words, then a table, bars or a few outcomes. With none of these, the words stand alone. `strong` is the table row to notice, counted from 0. */
 export const sectionSchema = z
   .strictObject({
     heading: text,
@@ -56,7 +56,7 @@ export const sectionSchema = z
     strong: z.number().int().min(0).optional(),
     bars: z.array(z.strictObject({ label: text, value: z.number().min(0).max(100) })).min(2).optional(),
   })
-  .refine((s) => [s.rows, s.bars, s.outcomes].filter(Boolean).length === 1, "Needs one of: rows, bars or outcomes")
+  .refine((s) => [s.rows, s.bars, s.outcomes].filter(Boolean).length <= 1, "Can have only one of: rows, bars or outcomes")
   .refine((s) => Boolean(s.columns) === Boolean(s.rows), "columns and rows go together")
   .refine((s) => !s.rows || s.rows.every((row) => row.length === s.columns?.length), "Every row needs one value for each column")
   .refine((s) => s.strong === undefined || s.strong < (s.rows?.length ?? 0), "strong must be the number of a row, counted from 0");
@@ -72,6 +72,8 @@ export const projectSchema = z
     code: link.optional(),
     live: z.strictObject({ label: text, url: link }).optional(),
     image: z.strictObject({ src: file, alt: text }).optional(),
+    /** Picture for the row of all projects, 3:2. Without one, the row uses `image` or draws the demo. */
+    card: file.optional(),
     highlights: z.array(highlightSchema).min(1),
     steps: z.array(z.strictObject({ name: text, text })).min(2).max(5),
     sections: z.array(sectionSchema).default([]),

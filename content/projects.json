@@ -12,6 +12,7 @@
       "SHAP"
     ],
     "demo": "matching",
+    "card": "/projects/counselor-matching-card.webp",
     "code": "https://github.com/Jujulka26/client-counselor-matching",
     "highlights": [
       {
@@ -172,6 +173,20 @@
             "value": 2.0
           }
         ]
+      },
+      {
+        "heading": "Who it protects",
+        "text": "A poor match can make a client drop out, and too many cases can burn a counselor out. The aim is to prevent both, from the first match.",
+        "outcomes": [
+          {
+            "name": "Clients",
+            "text": "They start with a counselor who suits them, and can see why."
+          },
+          {
+            "name": "Counselors",
+            "text": "They come first for the concerns they specialize in, and never hold more than five open cases."
+          }
+        ]
       }
     ],
     "next": "A safety check before matching, recommended by the counselors who reviewed the system. A client in serious distress would be guided to a person first."
@@ -188,6 +203,7 @@
       "Billplz"
     ],
     "demo": "swipe",
+    "card": "/projects/pawpal-card.webp",
     "code": "https://github.com/Jujulka26/pawpal",
     "highlights": [
       {
@@ -278,6 +294,7 @@
       "Grafana"
     ],
     "demo": "pipeline",
+    "card": "/projects/k8s-pipeline-card.webp",
     "code": "https://github.com/Jujulka26/k8s-devops-pipeline",
     "highlights": [
       {
@@ -399,6 +416,10 @@
           ]
         ],
         "strong": 5
+      },
+      {
+        "heading": "Ship reliably",
+        "text": "A version that fails a test is stopped before it is published. What goes out is exactly what was tested."
       }
     ]
   },
@@ -610,6 +631,10 @@
             "On"
           ]
         ]
+      },
+      {
+        "heading": "Safety first",
+        "text": "Heat or gas can become dangerous before anyone notices. This smart IoT system keeps watch and acts by itself."
       }
     ]
   },
@@ -623,6 +648,7 @@
       "TypeScript"
     ],
     "demo": "website",
+    "card": "/projects/network-dashboard-card.webp",
     "code": "https://github.com/Jujulka26/network-status-dashboard",
     "live": {
       "label": "Open prototype",
@@ -687,6 +713,12 @@
       {
         "name": "Trace",
         "text": "The network map shows what is connected to it."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Less downtime",
+        "text": "When the network fails, work stops. An IT team can see what failed and on which floor, and go straight to it."
       }
     ]
   }

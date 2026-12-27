@@ -1,0 +1,51 @@
+/* The curved row of all projects at the end of a project page. --d is how many cards away from the middle one is.
+   The curve brings the side cards closer, which would stretch them. So each card is drawn --draw times larger and shown smaller. */
+.ring { --draw: 1.4; --steps: 3; --step-scroll: 26svh; --w: clamp(200px, min(25vw, 56svh), 460px); --radius-ring: calc(var(--w) * 3.1); position: relative; height: calc(100svh - var(--nav) + var(--steps) * var(--step-scroll)); background: var(--background); color: var(--text); }
+.ring-pin { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); overflow: clip; padding: clamp(1.4rem, 5svh, 3.4rem) 0 clamp(0.4rem, 2.4svh, 1.6rem); }
+.ring-top { width: 100%; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0 2rem; }
+.ring-view { position: relative; perspective: calc(var(--w) * 4); perspective-origin: 50% 46%; touch-action: pan-y; user-select: none; cursor: grab; }
+.ring-view.dragging { cursor: grabbing; }
+.ring-view.dragging a { pointer-events: none; }
+.ring ul { position: absolute; top: 50%; left: 50%; transform-style: preserve-3d; }
+.ring li { position: absolute; left: calc(var(--w) * var(--draw) / -2); width: calc(var(--w) * var(--draw)); opacity: clamp(0, (2.95 - max(var(--d), -1 * var(--d))) / 0.3, 1); transform: translateY(-50%) translateZ(var(--radius-ring)) rotateY(calc(var(--d) * -1.12rad / 3.1)) translateZ(calc(-1 * var(--radius-ring))) scale(calc(1 / var(--draw))); }
+.ring-card { zoom: var(--draw); position: relative; display: block; text-decoration: none; background: var(--panel); border: 2px solid var(--panel); outline: 0 solid var(--accent); transition: translate 0.35s var(--ease), outline-width 0.12s; -webkit-user-drag: none; }
+.ring-picture { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--panel); }
+.ring-picture img { object-fit: cover; pointer-events: none; }
+.ring-picture.fan { display: grid; place-items: center; }
+.ring-picture.fan > svg { height: calc(var(--w) * 0.54); }
+.ring-picture.fan .stand { fill: none; stroke: var(--text-soft); stroke-width: 7; stroke-linecap: round; }
+.ring-picture.fan .cage { fill: var(--control); stroke: var(--text-soft); stroke-width: 4; }
+.ring-picture.fan .blades { fill: var(--accent); }
+.ring-picture.fan .hub { fill: var(--panel); }
+.ring-picture.game { display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); gap: 6%; padding: 8% 11%; }
+.ring-picture .shape { width: auto; max-width: none; height: 100%; min-height: 0; }
+.ring-name { display: block; padding: calc(var(--w) * 0.036) calc(var(--w) * 0.045); font-size: calc(var(--w) * 0.066); line-height: 1; white-space: nowrap; color: var(--text-card); }
+.ring-here { position: absolute; bottom: 100%; left: -2px; padding: 0.3em 0.7em; font-size: 0.95rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.ring [aria-current] { cursor: inherit; }
+.ring a.ring-card:focus-visible { outline: 5px solid var(--accent); outline-offset: 0; border-radius: 0; }
+.ring a.ring-card:active { translate: 0 -4px; }
+@media (hover: hover) { .ring a.ring-card:hover { translate: 0 -12px; outline-width: 5px; } }
+
+/* One dash for each project. The thin line is easy to press because the space around it counts too. */
+.ring-dashes { justify-self: center; display: flex; touch-action: none; cursor: pointer; }
+.ring-dashes span { --near: clamp(0, 1 - max(var(--d), -1 * var(--d)), 1); position: relative; width: clamp(44px, 5vw, 68px); height: 44px; }
+.ring-dashes span::before, .ring-dashes span::after { content: ""; position: absolute; inset: 19px 5px; background: currentColor; opacity: 0.4; transition: opacity 0.15s; }
+.ring-dashes span::after { inset-block: 17px; background: var(--accent); opacity: var(--near); transition: none; }
+@media (hover: hover) { .ring-dashes span:hover::before { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .ring { --steps: 5; --step-scroll: 20svh; --w: min(70vw, 56svh); }
+}
+/* Less motion: the same cards in a plain grid that stays still */
+@media (prefers-reduced-motion: reduce) {
+  .ring { --draw: 1; --w: min(27vw, 400px); height: auto; }
+  .ring-pin { position: static; height: auto; gap: 2rem; padding-block: 3.5rem; }
+  .ring-view { perspective: none; cursor: auto; }
+  .ring ul { position: static; display: grid; grid-template-columns: repeat(3, var(--w)); justify-content: center; gap: 40px 28px; }
+  .ring li { position: relative; left: 0; transform: none; opacity: 1; }
+  .ring-dashes { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .ring { --w: min(78vw, 340px); }
+  .ring ul { grid-template-columns: var(--w); }
+}

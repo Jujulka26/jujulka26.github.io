@@ -24,13 +24,14 @@
 </div>
 
 
-[![Home page with the title Software developer with a human-centered approach](docs/home.webp)](https://jujulka26.github.io/portfolio/)
+[![Home page with the title Software made with someone in mind](docs/home.webp)](https://jujulka26.github.io/portfolio/)
 
 ## Features
 
 - **Working demos:** each project page opens with a small version of the project that visitors can use
 - **Real results:** shown in the form that suits the project, such as a model benchmark, a pipeline run or the people it helps
 - **Light and Dark, and text size:** both are in the settings menu and are kept for the next visit
+- **Every project one click away:** a curved row at the end of each project page turns as you scroll, swipe or drag
 - **Smooth page changes:** a demo moves from Home to its own page. Visitors who ask their device for less motion get a normal page change
 - **For every screen:** laptops, tablets and small phones, with keyboard control
 

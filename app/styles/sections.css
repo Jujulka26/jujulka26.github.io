@@ -20,11 +20,13 @@
 .sections h2 { font-size: clamp(1.75rem, 2.4vw, 2.3rem); font-weight: 500; text-wrap: balance; }
 .sections section p { max-width: 38ch; margin-top: 0.9rem; font-size: 1.1875rem; line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
 .sections .note { font-size: 1rem; }
+.sections .statement > div { display: contents; }
+.sections .statement p { max-width: 44ch; margin-top: 0; font-size: 1.3rem; line-height: 1.45; color: var(--text); }
 .steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.8rem; margin: 1.8rem 0 clamp(4rem, 6vw, 6rem); }
 .steps li { padding-top: 1rem; border-top: 2px solid var(--accent); }
 .steps h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; }
 .steps p { max-width: 34ch; margin-top: 0.4rem; font-size: 1.0625rem; line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
-.outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+.outcomes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.8rem; }
 .outcomes dt { font-size: clamp(1.6rem, 2vw, 1.9rem); line-height: 1.1; font-weight: 600; }
 .outcomes dd { max-width: 28ch; margin-top: 0.7rem; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
 .table { overflow-x: auto; }
@@ -48,11 +50,13 @@
   .steps p { max-width: 60ch; }
   .sections section { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; }
   .sections section p { max-width: 60ch; }
+  .sections .statement { row-gap: 0.9rem; }
+  .sections .statement p { font-size: 1.2rem; }
   .sections table { font-size: 0.95rem; }
   .sections :is(th, td) { padding: 0.65rem 0.42rem; }
   .line { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .outcomes { grid-template-columns: minmax(0, 1fr); }
+  .outcomes { grid-auto-flow: row; }
   .outcomes dd { max-width: none; }
 }
