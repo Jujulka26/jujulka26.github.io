@@ -2,8 +2,8 @@
   {
     "id": "counselor-matching",
     "name": "Counselor Matching",
-    "kind": "Final year project · Explainable AI · Machine learning",
-    "summary": "Matches clients with counselors using machine learning, and shows the reasons behind every match.",
+    "kind": "Final year project · Conference paper · Explainable AI · Machine learning",
+    "summary": "Matches clients with counselors, and shows the reasons behind every match.",
     "stack": [
       "Streamlit",
       "FastAPI",
@@ -17,7 +17,7 @@
     "highlights": [
       {
         "skill": "Explainable AI",
-        "heading": "Clear reasons",
+        "heading": "Every match says why",
         "text": "For every match, SHAP shows which factors raised the score and which lowered it.",
         "picture": {
           "src": "/projects/matching-shap.webp",
@@ -43,8 +43,8 @@
       },
       {
         "skill": "User acceptance testing",
-        "heading": "Tested with users",
-        "text": "Tested with 32 people, and reviewed by three counseling experts.",
+        "heading": "32 people tried it",
+        "text": "They tested how easy it is to use. Three practicing counselors checked the matches, and found none of them questionable.",
         "facts": [
           {
             "value": "94%",
@@ -189,13 +189,18 @@
         ]
       }
     ],
+    "paper": {
+      "title": "A machine learning-based counselor-client matching system with explainable compatibility scoring",
+      "event": "WESTAC 2026",
+      "url": "https://sites.google.com/unimap.edu.my/westac2026"
+    },
     "next": "A safety check before matching, recommended by the counselors who reviewed the system. A client in serious distress would be guided to a person first."
   },
   {
     "id": "pawpal",
     "name": "PawPal",
     "kind": "Pet adoption app · Payment gateway integration",
-    "summary": "A mobile app for adopting pets, donating and asking for a rescue.",
+    "summary": "Adopt a pet, donate to one, or report one in trouble.",
     "stack": [
       "Flutter",
       "PHP",
@@ -208,7 +213,7 @@
     "highlights": [
       {
         "skill": "Mobile development",
-        "heading": "Help in 3 ways",
+        "heading": "No account to browse",
         "text": "Built with Flutter. Anyone can search the pets and filter them by type, even without an account.",
         "picture": {
           "src": "/projects/pawpal-listing.webp",
@@ -283,7 +288,7 @@
     "id": "k8s-pipeline",
     "name": "K8s Pipeline",
     "kind": "CI/CD · Container orchestration · Test automation",
-    "summary": "Tests, scans, builds and deploys an application to Kubernetes.",
+    "summary": "Tests every change, and publishes only what passes, ready to deploy to Kubernetes.",
     "stack": [
       "GitHub Actions",
       "Docker",
@@ -298,7 +303,7 @@
     "code": "https://github.com/Jujulka26/k8s-devops-pipeline",
     "highlights": [
       {
-        "skill": "Continuous integration",
+        "skill": "Continuous integration and delivery",
         "heading": "Failures stop it",
         "text": "GitHub Actions runs every test on each push. A version that breaks in the browser is never published.",
         "facts": [
@@ -317,27 +322,8 @@
         ]
       },
       {
-        "skill": "Continuous delivery",
-        "heading": "Tested, then sent",
-        "text": "Kubernetes gets the exact Docker images that passed. Deployment starts by hand, because a running cluster costs money.",
-        "facts": [
-          {
-            "value": "Tested",
-            "label": "The images are built once"
-          },
-          {
-            "value": "Published",
-            "label": "Only after the tests pass"
-          },
-          {
-            "value": "Deployed",
-            "label": "The same images, found by their commit"
-          }
-        ]
-      },
-      {
         "skill": "Cloud infrastructure and monitoring",
-        "heading": "Always watched",
+        "heading": "Watched while it runs",
         "text": "Terraform creates the cluster on Google Cloud. Helm installs the monitoring with every deployment.",
         "facts": [
           {
@@ -366,7 +352,7 @@
       },
       {
         "name": "Deploy",
-        "text": "Terraform prepares the cluster, and Kubernetes rolls out the images."
+        "text": "Started by hand, because a running cluster costs money. Terraform prepares it, and Kubernetes rolls out the images."
       },
       {
         "name": "Monitor",
@@ -418,7 +404,7 @@
         "strong": 5
       },
       {
-        "heading": "Ship reliably",
+        "heading": "Only what passed",
         "text": "A version that fails a test is stopped before it is published. What goes out is exactly what was tested."
       }
     ]
@@ -427,7 +413,7 @@
     "id": "neuronurture",
     "name": "NeuroNurture",
     "kind": "Educational games · Accessible design",
-    "summary": "Autism-friendly learning games for children aged 5 to 8, with saved progress for parents.",
+    "summary": "Learning games for autistic children aged 5 to 8, tested with children at an autism center.",
     "stack": [
       "Flutter",
       "Firebase"
@@ -503,6 +489,10 @@
     ],
     "sections": [
       {
+        "heading": "Tested where it matters",
+        "text": "We interviewed teachers at an autism center and followed what they teach. Then the children there tried the app, with help from their teachers and caregivers."
+      },
+      {
         "heading": "Skills practiced",
         "text": "Each game practices a different learning skill, and parents can follow how their child is doing over time.",
         "outcomes": [
@@ -520,13 +510,14 @@
           }
         ]
       }
-    ]
+    ],
+    "part": "A team project of four. I built most of the app, including two of the three games. A teammate made the third in React, and I rebuilt it in Flutter."
   },
   {
     "id": "indoor-monitor",
     "name": "Indoor Monitor",
     "kind": "IoT · Embedded systems",
-    "summary": "Tracks temperature and gas, and starts a fan and buzzer when unsafe.",
+    "summary": "Starts a fan when a room gets too hot or gas builds up, and sounds a buzzer if it gets worse.",
     "stack": [
       "ESP32",
       "Arduino C++",
@@ -633,8 +624,8 @@
         ]
       },
       {
-        "heading": "Safety first",
-        "text": "Heat or gas can become dangerous before anyone notices. This smart IoT system keeps watch and acts by itself."
+        "heading": "Before anyone notices",
+        "text": "Heat and gas can build up quietly. This smart IoT system keeps watch and acts by itself."
       }
     ]
   },
@@ -642,7 +633,7 @@
     "id": "network-dashboard",
     "name": "Network Dashboard",
     "kind": "Front-end prototype · Data visualization",
-    "summary": "A prototype for finding a network fault on the building’s floor plan.",
+    "summary": "A prototype that shows an IT team which device failed, and on which floor.",
     "stack": [
       "Next.js",
       "TypeScript"
@@ -662,7 +653,7 @@
       {
         "skill": "Interface design",
         "heading": "Clear alerts",
-        "text": "Each alert says what went wrong and jumps to the affected device.",
+        "text": "Each alert says what went wrong and jumps to the affected device. It works in English, Chinese and Malay.",
         "picture": {
           "src": "/projects/network-alerts.webp",
           "alt": "List of alerts, with a failed switch in red at the top",
@@ -673,32 +664,13 @@
       {
         "skill": "Data visualization",
         "heading": "Floor by floor",
-        "text": "Floor plans, a network map and a live chart. The floor with a failed device stands out in red.",
+        "text": "Floor plans, a network map and a live chart. The floor with a failed device stands out in red. The data is simulated.",
         "picture": {
           "src": "/projects/network-floors.webp",
           "alt": "Four floors of a building, with one device down on floor 3",
           "width": 780,
           "height": 1060
         }
-      },
-      {
-        "skill": "Front-end development",
-        "heading": "Made to be tried",
-        "text": "A front-end prototype in Next.js and TypeScript, open for anyone to explore.",
-        "facts": [
-          {
-            "value": "Sample data",
-            "label": "The devices and alerts are examples"
-          },
-          {
-            "value": "Simulated",
-            "label": "Live updates run in the browser"
-          },
-          {
-            "value": "3 languages",
-            "label": "English, Chinese and Malay"
-          }
-        ]
       }
     ],
     "steps": [
@@ -717,8 +689,8 @@
     ],
     "sections": [
       {
-        "heading": "Less downtime",
-        "text": "When the network fails, work stops. An IT team can see what failed and on which floor, and go straight to it."
+        "heading": "Go straight to it",
+        "text": "When the network fails, work stops. An IT team can see what failed and on which floor."
       }
     ]
   }

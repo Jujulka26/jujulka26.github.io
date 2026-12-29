@@ -86,14 +86,13 @@
 [data-theme="neo-swiss"] .frame { border: var(--edge); box-shadow: 8px 8px 0 var(--ink); }
 [data-theme="neo-swiss"] .frame dt { font-family: var(--display-font); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; }
 [data-theme="neo-swiss"] .frame dl { background: var(--panel); }
-[data-theme="neo-swiss"] .three .skill { font-family: var(--mono-font); font-size: 0.92rem; text-transform: uppercase; }
+[data-theme="neo-swiss"] .highlights .skill { font-family: var(--mono-font); font-size: 0.92rem; text-transform: uppercase; }
 [data-theme="neo-swiss"] li:nth-child(2) .frame dl { --line: #6d6c66; background: var(--ink); color: var(--paper); }
 [data-theme="neo-swiss"] li:nth-child(3) .frame dl { background: var(--lime); }
 [data-theme="neo-swiss"] .frame img + dl { border-top: var(--edge); }
 [data-theme="neo-swiss"] .frame dl > div + div { border-top-width: 2px; }
 [data-theme="neo-swiss"] .sections section { border-top: 6px solid var(--ink); }
 [data-theme="neo-swiss"] .sections h2 { font-size: clamp(2.1rem, 2.9vw, 2.8rem); }
-[data-theme="neo-swiss"] .steps li { border-top: 6px solid var(--ink); }
 [data-theme="neo-swiss"] .outcomes dt { text-transform: uppercase; font-family: var(--display-font); font-stretch: 70%; font-weight: 800; letter-spacing: -0.012em; }
 [data-theme="neo-swiss"] .table { background: var(--panel); border: var(--edge); }
 [data-theme="neo-swiss"] .table thead { background: var(--ink); color: var(--paper); }

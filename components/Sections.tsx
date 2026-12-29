@@ -2,12 +2,12 @@ import Image from "next/image";
 import type { Project } from "@/lib/content";
 import { publicFile } from "@/lib/site";
 
-/** The three things worth remembering about a project, how it works, then any result that needs more room, then its tools. */
+/** The highlights of a project, two or three, how it works, then any result that needs more room, then its tools. */
 export function Sections({ project }: { project: Project }) {
   return (
     <div className="sections">
       <div className="wrap">
-        <ol className="three">
+        <ol className="highlights">
           {project.highlights.map(({ skill, heading, text, picture, facts }) => (
             <li key={heading}>
               <div className="frame">
@@ -86,6 +86,8 @@ export function Sections({ project }: { project: Project }) {
             )}
           </section>
         ))}
+        {project.paper && <p className="line"><strong>Paper</strong> <span>{project.paper.title}. Presented at <a href={project.paper.url}>{project.paper.event}</a>.</span></p>}
+        {project.part && <p className="line"><strong>My part</strong> <span>{project.part}</span></p>}
         {project.next && <p className="line"><strong>Next step</strong> <span>{project.next}</span></p>}
         <p className="line"><strong>Built with</strong> <span>{project.stack.join(", ")}</span></p>
       </div>

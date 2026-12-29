@@ -74,9 +74,13 @@ export const projectSchema = z
     image: z.strictObject({ src: file, alt: text }).optional(),
     /** Picture for the row of all projects, 3:2. Without one, the row uses `image` or draws the demo. */
     card: file.optional(),
-    highlights: z.array(highlightSchema).min(1),
+    highlights: z.array(highlightSchema).min(1).max(3),
     steps: z.array(z.strictObject({ name: text, text })).min(2).max(5),
     sections: z.array(sectionSchema).default([]),
+    /** A paper about the project. `event` is the conference and `url` its page. */
+    paper: z.strictObject({ title: text, event: text, url: link }).optional(),
+    /** What you did yourself, for a project made with a team. */
+    part: text.optional(),
     next: text.optional(),
   })
   .refine((p) => p.demo !== "website" || (p.live && p.image), "The website demo needs both live and image");
