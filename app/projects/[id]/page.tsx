@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Demo, sceneLamp, sceneSide } from "@/components/Demo";
+import { ProjectRing } from "@/components/ProjectRing";
 import { LARGE } from "@/components/Projects";
 import { Sections } from "@/components/Sections";
 import { PageFade, PROJECT_MOTION, Shared } from "@/components/Shared";
@@ -25,7 +26,6 @@ export default async function ProjectPage({ params }: Props) {
   const i = projects.findIndex((p) => p.id === id);
   if (i < 0) notFound();
   const project = projects[i];
-  const next = projects[(i + 1) % projects.length];
   const side = sceneSide(project, i);
 
   return (
@@ -52,16 +52,8 @@ export default async function ProjectPage({ params }: Props) {
 
       <Sections project={project} />
 
-      {next !== project && (
-        <nav className="next" aria-label="More projects">
-          <div className="wrap">
-            <Link className="text-link" href={`/#${project.id}`} transitionTypes={PROJECT_MOTION}>Back to projects</Link>
-            <Link className="to" href={`/projects/${next.id}`}>
-              <span>Next project</span>
-              <strong>{next.name}</strong>
-            </Link>
-          </div>
-        </nav>
+      {projects.length > 1 && (
+        <ProjectRing current={project.id} projects={projects.map(({ id, name, demo, image, card }) => ({ id, name, demo, image, card }))} />
       )}
     </article></PageFade>
   );

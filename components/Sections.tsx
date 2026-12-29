@@ -41,7 +41,7 @@ export function Sections({ project }: { project: Project }) {
           ))}
         </ol>
         {project.sections.map(({ heading, text, note, columns, rows, strong, bars, outcomes }) => (
-          <section key={heading}>
+          <section key={heading} className={rows || bars || outcomes ? undefined : "statement"}>
             <div>
               <h2>{heading}</h2>
               <p>{text}</p>

@@ -101,14 +101,6 @@ body:has(.sculpture) .contact .backdrop { display: none; }
 .scene.opening { align-items: start; padding-top: 1.2rem; }
 .scene.wide .back { margin-bottom: -1.6rem; }
 
-/* project page */
-.next { border-top: 1px solid var(--line); }
-.next .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; padding-block: 2.4rem; }
-.next .to { margin-left: auto; text-align: right; text-decoration: none; }
-.next span { display: block; font-weight: 500; color: var(--text-soft); }
-.next strong { font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
-.next .to:hover strong { color: var(--accent); }
-
 /* about */
 .profile { padding: clamp(3rem, 9vh, 6rem) 0; }
 .profile .wrap { display: grid; grid-template: auto 1fr / auto minmax(0, 1fr); gap: 1.5rem clamp(2.5rem, 5vw, 5rem); align-items: start; }
