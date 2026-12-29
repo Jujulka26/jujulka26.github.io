@@ -32,7 +32,7 @@ export function Projects({ projects }: { projects: Project[] }) {
           </section>
         );
       })}
-      {rest.length > 0 && <MoreProjects projects={rest.map(({ id, name, kind, summary, demo, image }) => ({ id, name, kind, summary, demo, image }))} />}
+      {rest.length > 0 && <MoreProjects projects={rest.map(({ id, name, kind, summary, demo, image, card }) => ({ id, name, kind, summary, demo, image, card }))} />}
     </div>
   );
 }

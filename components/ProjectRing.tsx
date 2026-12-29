@@ -8,6 +8,7 @@ import type { Project } from "@/lib/content";
 import { prefersLessMotion } from "@/lib/motion";
 import { nearest, startRing } from "@/lib/ring";
 import { publicFile } from "@/lib/site";
+import { BusPicture } from "./demos/Bus";
 import { Fan } from "./demos/Monitor";
 import { ShapesPicture } from "./demos/Shapes";
 import { CARD_MOTION, CardPicture, PROJECT_MOTION } from "./Shared";
@@ -17,6 +18,7 @@ type Card = Pick<Project, "id" | "name" | "demo" | "image" | "card">;
 function Picture({ card: { demo, card, image } }: { card: Card }) {
   const src = card ?? image?.src;
   if (src) return <span className="ring-picture"><Image src={publicFile(src)} alt="" fill sizes="440px" draggable={false} /></span>;
+  if (demo === "bus") return <span className="ring-picture map"><BusPicture /></span>;
   if (demo === "shapes") return <span className="ring-picture game"><ShapesPicture /></span>;
   if (demo === "monitor") return <span className="ring-picture fan"><Fan /></span>;
   return <span className="ring-picture" />;

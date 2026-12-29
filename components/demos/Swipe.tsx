@@ -2,16 +2,20 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import budgie from "@/assets/pet-budgie.webp";
 import beagle from "@/assets/pet-beagle.webp";
 import golden from "@/assets/pet-golden.webp";
 import cat from "@/assets/pet-cat.webp";
+import rabbit from "@/assets/pet-rabbit.webp";
 
 const pets: { name: string; about: string; photo: StaticImageData }[] = [
   { name: "Golden", about: "Dog, 1 year", photo: golden },
+  { name: "Brown Rabbit", about: "Rabbit, 8 months", photo: rabbit },
   { name: "Beagle", about: "Dog, 3 years", photo: beagle },
   { name: "Grey Cat", about: "Cat, 2 years", photo: cat },
+  { name: "Budgie", about: "Bird, 1 year", photo: budgie },
 ];
-const TILT = [0, 5, -5];
+const TILT = [0, 5, -5]; // the rest of the pile lies straight under the third card
 const THROW = 110;
 
 type Choice = "adopted" | "passed";
@@ -67,7 +71,7 @@ export function Swipe() {
           <button ref={again} className="btn accent" onClick={restart}>Start over</button>
         </div>
         {pets.map((pet, i) => {
-          const depth = i - choices.length;
+          const depth = Math.min(i - choices.length, TILT.length - 1);
           const choice = choices[i];
           const top = depth === 0;
           const x = top ? (drag ?? 0) : 0;
@@ -82,7 +86,7 @@ export function Swipe() {
                   ? undefined
                   : top && drag !== null
                     ? `translateX(${x}px) rotate(${x * 0.05}deg)`
-                    : `translateY(${depth * 8}px) rotate(${TILT[depth] ?? 0}deg) scale(${1 - depth * 0.03})`,
+                    : `translateY(${depth * 8}px) rotate(${TILT[depth]}deg) scale(${1 - depth * 0.03})`,
               }}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
