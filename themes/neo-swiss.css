@@ -72,6 +72,7 @@
 [data-theme="neo-swiss"] .scene .wall { display: none; }
 [data-theme="neo-swiss"] .stage, [data-theme="neo-swiss"] .stage.swipe-stage { position: relative; overflow: visible; background: var(--panel); border: var(--edge); box-shadow: none; }
 [data-theme="neo-swiss"] :is(.stage, .contact .wrap)::before { content: ""; position: absolute; z-index: -1; --deep: 20px; inset: 20px -22px -22px 20px; clip-path: polygon(calc(100% - var(--deep)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - var(--deep)), calc(100% - var(--deep)) calc(100% - var(--deep))); background: var(--colour); background-blend-mode: overlay; border: var(--edge); } /* only the part that sticks out, so it never shows through the demo while it moves */
+[data-theme="neo-swiss"] :is(.bus-next strong, .bus .actions strong) { font-family: var(--display-font); font-stretch: 70%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.012em; }
 /* PawPal is the other way around: it stands on the colour and throws a black shadow */
 [data-theme="neo-swiss"] .stage.swipe-stage { padding: clamp(16px, 2.2vw, 30px); background: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour-up.webp") 0 0 / 100% 100%; background-blend-mode: overlay; }
 [data-theme="neo-swiss"] .stage.swipe-stage::before { background: var(--ink); }
@@ -117,6 +118,7 @@
 /* No picture stands on white. They use dark green, deep pink or the colour, the same in Light and Dark. */
 [data-theme="neo-swiss"] .ring-picture.fan { --control: #fbfaf7; --text-soft: #fbfaf7; --panel: #063325; background: var(--panel); }
 [data-theme="neo-swiss"] .ring-picture.fan .blades { fill: var(--pink); }
+[data-theme="neo-swiss"] .ring-picture.map { --control: #0d0d0c33; --accent: #fbfaf7; --panel: #b3166f; --text: #0d0d0c; --button: #0d0d0c; --on-button: var(--lime); background: var(--panel); }
 [data-theme="neo-swiss"] .ring-picture.game { --control: #fbfaf7; --text-soft: #0d0d0c; background: url("./neo-swiss/grain.png") 0 0 / 260px, url("./neo-swiss/colour-up.webp") 0 0 / 100% 100%; background-blend-mode: overlay; }
 
 /* The end: a building, with the words on a sheet of paper */

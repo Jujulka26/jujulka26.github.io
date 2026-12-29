@@ -10,15 +10,16 @@ import { ShapesPicture } from "./demos/Shapes";
 import { PROJECT_MOTION, Shared } from "./Shared";
 import { LAMPS, Wall } from "./Wall";
 
-type Card = Pick<Project, "id" | "name" | "kind" | "summary" | "demo" | "image">;
+type Card = Pick<Project, "id" | "name" | "kind" | "summary" | "demo" | "image" | "card">;
 
 const COLUMNS = 3;
 
 /** The same thing the project page opens with: its demo, or its picture. */
-function Cover({ project: { image, demo } }: { project: Card }) {
+function Cover({ project: { image, demo, card } }: { project: Card }) {
+  const src = card ?? image?.src;
   if (demo === "shapes") return <span className="cover drawn game"><ShapesPicture /></span>;
   if (demo === "monitor") return <span className="cover drawn"><Fan /></span>;
-  if (image) return <span className="cover"><Image src={publicFile(image.src)} alt="" fill sizes="(max-width: 900px) 92vw, 400px" /></span>;
+  if (src) return <span className="cover"><Image src={publicFile(src)} alt="" fill sizes="(max-width: 900px) 92vw, 400px" /></span>;
   return null;
 }
 
@@ -32,10 +33,10 @@ export function MoreProjects({ projects }: { projects: Card[] }) {
     <section className="more-projects">
       <Wall at={at} moving />
       <ul className="wrap">
-        {projects.map(({ id, name, kind, summary, demo, image }, i) => (
+        {projects.map(({ id, name, kind, summary, demo, image, card }, i) => (
           <li key={id} id={id} className={i === lit ? "lit" : undefined} onPointerEnter={() => setLit(i)} onFocus={() => setLit(i)}>
             <Link href={`/projects/${id}`} transitionTypes={PROJECT_MOTION}>
-              <Shared id={id} part="stage" look="cover"><Cover project={{ id, name, kind, summary, demo, image }} /></Shared>
+              <Shared id={id} part="stage" look="cover"><Cover project={{ id, name, kind, summary, demo, image, card }} /></Shared>
               <Shared id={id} part="name"><h3>{name}</h3></Shared>
               <Shared id={id} part="kind"><span className="kind">{kind}</span></Shared>
               <span className="summary">{summary}</span>

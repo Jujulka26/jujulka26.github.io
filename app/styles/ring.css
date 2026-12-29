@@ -11,6 +11,8 @@
 .ring-card { zoom: var(--draw); position: relative; display: block; text-decoration: none; background: var(--panel); border: 2px solid var(--panel); outline: 0 solid var(--accent); transition: translate 0.35s var(--ease), outline-width 0.12s; -webkit-user-drag: none; }
 .ring-picture { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--panel); }
 .ring-picture img { object-fit: cover; pointer-events: none; }
+.ring-picture.map { display: grid; place-items: center; }
+.ring-picture.map > svg { width: 100%; }
 .ring-picture.fan { display: grid; place-items: center; }
 .ring-picture.fan > svg { height: calc(var(--w) * 0.54); }
 .ring-picture.fan .stand { fill: none; stroke: var(--text-soft); stroke-width: 7; stroke-linecap: round; }

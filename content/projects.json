@@ -1,7 +1,7 @@
 [
   {
     "id": "counselor-matching",
-    "name": "Counselor Matching",
+    "name": "Client-Counselor Matching",
     "kind": "Final year project · Conference paper · Explainable AI · Machine learning",
     "summary": "Matches clients with counselors, and shows the reasons behind every match.",
     "stack": [
@@ -175,8 +175,8 @@
         ]
       },
       {
-        "heading": "Who it protects",
-        "text": "A poor match can make a client drop out, and too many cases can burn a counselor out. The aim is to prevent both, from the first match.",
+        "heading": "Why the match matters",
+        "text": "Many platforms match by who is free, not by who suits the client, and don’t say why. A poor match can make a client drop out, and too many poorly matched cases can burn a counselor out.",
         "outcomes": [
           {
             "name": "Clients",
@@ -197,49 +197,59 @@
     "next": "A safety check before matching, recommended by the counselors who reviewed the system. A client in serious distress would be guided to a person first."
   },
   {
-    "id": "pawpal",
-    "name": "PawPal",
-    "kind": "Pet adoption app · Payment gateway integration",
-    "summary": "Adopt a pet, donate to one, or report one in trouble.",
+    "id": "gitbus",
+    "name": "GitBus",
+    "kind": "Team project · Full-stack · Web & mobile apps",
+    "summary": "Live campus bus tracking that connects students, drivers and administrators.",
     "stack": [
-      "Flutter",
-      "PHP",
-      "MySQL",
-      "Billplz"
+      "Angular",
+      "Ionic",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker"
     ],
-    "demo": "swipe",
-    "card": "/projects/pawpal-card.webp",
-    "code": "https://github.com/Jujulka26/pawpal",
+    "demo": "bus",
+    "code": "https://github.com/Jujulka26/gitbus",
     "highlights": [
       {
         "skill": "Mobile development",
-        "heading": "No account to browse",
-        "text": "Built with Flutter. Anyone can search the pets and filter them by type, even without an account.",
+        "heading": "Minutes, not guesses",
+        "text": "I added arrival times to the student app. Each stop shows about how many minutes are left, or that the bus has passed.",
         "picture": {
-          "src": "/projects/pawpal-listing.webp",
-          "alt": "Pet listings, each marked Adoption, Donation Request or Help/Rescue",
+          "src": "/projects/gitbus-student.webp",
+          "alt": "Student app: the bus moving along its route, with the numbered stops",
           "width": 780,
           "height": 1060
         }
       },
       {
-        "skill": "Payment gateway integration",
-        "heading": "Saved when paid",
-        "text": "A money donation is saved only after the server checks the signature from Billplz. Payments run in test mode.",
+        "skill": "Web development",
+        "heading": "Managed on the web",
+        "text": "Administrators run everything from an Angular website. I built its live map and driver pages, and redesigned most of the other screens.",
         "picture": {
-          "src": "/projects/pawpal-donate.webp",
-          "alt": "Donation form for a cat named Oyen, with a type and an amount",
+          "src": "/projects/gitbus-website.webp",
+          "alt": "Administrator website: the dashboard, with a menu for live tracking, routes, stops, buses and drivers",
           "width": 780,
-          "height": 1060
-        }
+          "height": 530
+        },
+        "facts": [
+          {
+            "value": "Live map",
+            "label": "Every bus, updated every 5 seconds"
+          },
+          {
+            "value": "One place",
+            "label": "Routes, stops, buses and drivers"
+          }
+        ]
       },
       {
-        "skill": "API and database design",
-        "heading": "Every gift listed",
-        "text": "A PHP API keeps food, medical help and money in one history, open only to the donor.",
+        "skill": "Live tracking",
+        "heading": "From the driver’s phone",
+        "text": "The driver starts a trip, and the phone shares the bus’s position until it ends. I worked on the app’s map and trip handling.",
         "picture": {
-          "src": "/projects/pawpal-history.webp",
-          "alt": "My Donations: money, medical and food donations for Oyen",
+          "src": "/projects/gitbus-driver.webp",
+          "alt": "Driver app during a trip: the bus on its route, and a button to end the trip",
           "width": 780,
           "height": 1060
         }
@@ -247,42 +257,29 @@
     ],
     "steps": [
       {
-        "name": "Create the bill",
-        "text": "The server creates it with the amount the donor chose."
+        "name": "Start",
+        "text": "The driver picks a bus and starts a trip."
       },
       {
-        "name": "Pay",
-        "text": "The donor pays on the Billplz page."
+        "name": "Share",
+        "text": "The driver’s phone sends its position every eight seconds."
       },
       {
-        "name": "Verify",
-        "text": "The server checks the signature that Billplz sends back."
+        "name": "Follow",
+        "text": "Students see the bus, the stops it has passed and the minutes left."
       },
       {
-        "name": "Record",
-        "text": "The donation is saved once, with the amount on the bill."
+        "name": "End",
+        "text": "The driver ends the trip, and tracking stops."
       }
     ],
     "sections": [
       {
-        "heading": "Who it helps",
-        "text": "A pet needs more than an adopter. PawPal lets people help at every stage, even if they can’t take a pet home.",
-        "outcomes": [
-          {
-            "name": "Adopters",
-            "text": "Anyone can find a pet, even without an account."
-          },
-          {
-            "name": "Donors",
-            "text": "They can give food, medical help or money to a specific pet, without adopting it."
-          },
-          {
-            "name": "Rescuers",
-            "text": "They can post an animal in trouble, with photos and its location."
-          }
-        ]
+        "heading": "Where is the bus?",
+        "text": "Nobody could see where the campus bus was. Students waited without knowing if it was close or late, drivers had no proper way to share their position, and administrators had no single place to manage it all. GitBus connects all three."
       }
-    ]
+    ],
+    "part": "A team project of six. I built the arrival times, the live map for administrators and the role checks, and worked on both mobile apps and the backend."
   },
   {
     "id": "k8s-pipeline",
@@ -410,6 +407,94 @@
     ]
   },
   {
+    "id": "pawpal",
+    "name": "PawPal",
+    "kind": "Pet adoption app · Payment gateway integration",
+    "summary": "Adopt a pet, donate to one, or report one in trouble.",
+    "stack": [
+      "Flutter",
+      "PHP",
+      "MySQL",
+      "Billplz"
+    ],
+    "demo": "swipe",
+    "card": "/projects/pawpal-card.webp",
+    "code": "https://github.com/Jujulka26/pawpal",
+    "highlights": [
+      {
+        "skill": "Mobile development",
+        "heading": "No account to browse",
+        "text": "Built with Flutter. Anyone can search the pets and filter them by type, even without an account.",
+        "picture": {
+          "src": "/projects/pawpal-listing.webp",
+          "alt": "Pet listings, each marked Adoption, Donation Request or Help/Rescue",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "Payment gateway integration",
+        "heading": "Saved when paid",
+        "text": "A money donation is saved only after the server checks the signature from Billplz. Payments run in test mode.",
+        "picture": {
+          "src": "/projects/pawpal-donate.webp",
+          "alt": "Donation form for a cat named Oyen, with a type and an amount",
+          "width": 780,
+          "height": 1060
+        }
+      },
+      {
+        "skill": "API and database design",
+        "heading": "Every gift listed",
+        "text": "A PHP API keeps food, medical help and money in one history, open only to the donor.",
+        "picture": {
+          "src": "/projects/pawpal-history.webp",
+          "alt": "My Donations: money, medical and food donations for Oyen",
+          "width": 780,
+          "height": 1060
+        }
+      }
+    ],
+    "steps": [
+      {
+        "name": "Create the bill",
+        "text": "The server creates it with the amount the donor chose."
+      },
+      {
+        "name": "Pay",
+        "text": "The donor pays on the Billplz page."
+      },
+      {
+        "name": "Verify",
+        "text": "The server checks the signature that Billplz sends back."
+      },
+      {
+        "name": "Record",
+        "text": "The donation is saved once, with the amount on the bill."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Who it helps",
+        "text": "Pets that need help are often posted across chat groups and social media, where posts are easy to lose. PawPal brings adopting, donating and rescue into one place.",
+        "outcomes": [
+          {
+            "name": "Adopters",
+            "text": "Anyone can find a pet, even without an account."
+          },
+          {
+            "name": "Donors",
+            "text": "They can give food, medical help or money to a specific pet, without adopting it."
+          },
+          {
+            "name": "Rescuers",
+            "text": "They can post an animal in trouble, with photos and its location."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "neuronurture",
     "name": "NeuroNurture",
     "kind": "Educational games · Accessible design",
@@ -490,7 +575,7 @@
     "sections": [
       {
         "heading": "Tested where it matters",
-        "text": "We interviewed teachers at an autism center and followed what they teach. Then the children there tried the app, with help from their teachers and caregivers."
+        "text": "Many learning apps don’t fit what autistic children need. So we interviewed teachers at an autism center and followed what they teach. Then the children there tried the app, with help from their teachers and caregivers."
       },
       {
         "heading": "Skills practiced",
@@ -511,13 +596,13 @@
         ]
       }
     ],
-    "part": "A team project of four. I built most of the app, including two of the three games. A teammate made the third in React, and I rebuilt it in Flutter."
+    "part": "A team project of four. I built most of the app, including two of the three games, with help from my teammates."
   },
   {
     "id": "indoor-monitor",
     "name": "Indoor Monitor",
-    "kind": "IoT · Embedded systems",
-    "summary": "Starts a fan when a room gets too hot or gas builds up, and sounds a buzzer if it gets worse.",
+    "kind": "IoT safety device · Embedded systems",
+    "summary": "Warns you before a room becomes unsafe. It watches for gas and heat, and starts a fan by itself.",
     "stack": [
       "ESP32",
       "Arduino C++",
@@ -528,42 +613,42 @@
     "code": "https://github.com/Jujulka26/indoor-environment-monitor",
     "highlights": [
       {
-        "skill": "Web development",
-        "heading": "One clear status",
-        "text": "A Flask web app turns the readings into one word and says what to do.",
+        "skill": "Embedded systems",
+        "heading": "Safe without Wi-Fi",
+        "text": "The ESP32 reads the sensors and decides on the device itself. If the internet drops, the fan and the alarm still work.",
         "picture": {
-          "src": "/projects/monitor-status.webp",
-          "alt": "Web dashboard with the status Warning, advice to increase ventilation, and readings for temperature, humidity, gas and light",
+          "src": "/projects/monitor-device.webp",
+          "alt": "The real device: sensors, a buzzer, a relay and a small screen that shows 30.9 °C and the status Normal",
           "width": 780,
           "height": 1060
         }
       },
       {
-        "skill": "Embedded systems",
-        "heading": "It acts by itself",
-        "text": "The ESP32 reads the sensors and decides on the device itself, so the fan does not wait for the web app.",
+        "skill": "Device setup",
+        "heading": "Set up from a phone",
+        "text": "Nobody needs to touch the code. The device opens its own Wi-Fi, and a setup page appears on the phone.",
         "facts": [
           {
-            "value": "4 sensors",
-            "label": "Temperature with humidity, gas, light and sound"
+            "value": "AP mode",
+            "label": "The device makes its own network"
           },
           {
-            "value": "3 levels",
-            "label": "Normal, Warning and Critical"
+            "value": "Device PIN",
+            "label": "Links the device to its owner’s account"
           },
           {
-            "value": "10 seconds",
-            "label": "Between uploads, and it can be changed"
+            "value": "Remembered",
+            "label": "It reconnects by itself after a restart"
           }
         ]
       },
       {
-        "skill": "Remote device control",
-        "heading": "Or you take over",
-        "text": "Leave the fan on automatic, or switch it from the web app. Only the owner of the device can.",
+        "skill": "Web development",
+        "heading": "Watch it from anywhere",
+        "text": "The Flask web app shows one clear status, what to do and past readings. The owner can also switch the fan and change the thresholds.",
         "picture": {
-          "src": "/projects/monitor-control.webp",
-          "alt": "Device settings: fan control with Auto, Manual ON and Manual OFF, an alerts switch and the limits",
+          "src": "/projects/monitor-status.webp",
+          "alt": "Web dashboard with the status Warning, advice to increase ventilation, and readings for temperature, humidity, gas and light",
           "width": 780,
           "height": 1060
         }
@@ -571,33 +656,33 @@
     ],
     "steps": [
       {
+        "name": "Set up",
+        "text": "Join the device’s own Wi-Fi from a phone, then add it to an account with its PIN."
+      },
+      {
         "name": "Sense",
         "text": "Four sensors read temperature, humidity, gas, light and sound."
       },
       {
-        "name": "Decide",
-        "text": "The ESP32 compares temperature and gas with the limits."
+        "name": "React",
+        "text": "It compares gas and temperature with their thresholds, then starts the fan or the alarm."
       },
       {
-        "name": "Act",
-        "text": "It starts the fan and sounds the buzzer when needed."
-      },
-      {
-        "name": "Sync",
-        "text": "Readings go to the server over Wi-Fi, and new limits come back."
+        "name": "Follow",
+        "text": "Readings go to the web app, and new thresholds come back."
       }
     ],
     "sections": [
       {
         "heading": "When it reacts",
         "text": "Temperature or gas alone is enough to raise the status.",
-        "note": "These are the starting limits. The owner can change them.",
+        "note": "These are the default thresholds. The owner can change them.",
         "columns": [
           "Status",
           "Temperature",
           "Gas",
           "Fan",
-          "Buzzer"
+          "Alarm"
         ],
         "rows": [
           [
@@ -624,74 +709,10 @@
         ]
       },
       {
-        "heading": "Before anyone notices",
-        "text": "Heat and gas can build up quietly. This smart IoT system keeps watch and acts by itself."
-      }
-    ]
-  },
-  {
-    "id": "network-dashboard",
-    "name": "Network Dashboard",
-    "kind": "Front-end prototype · Data visualization",
-    "summary": "A prototype that shows an IT team which device failed, and on which floor.",
-    "stack": [
-      "Next.js",
-      "TypeScript"
-    ],
-    "demo": "website",
-    "card": "/projects/network-dashboard-card.webp",
-    "code": "https://github.com/Jujulka26/network-status-dashboard",
-    "live": {
-      "label": "Open prototype",
-      "url": "https://jujulka26.github.io/network-status-dashboard/"
-    },
-    "image": {
-      "src": "/projects/network-dashboard.webp",
-      "alt": "Network dashboard with device and bandwidth panels"
-    },
-    "highlights": [
-      {
-        "skill": "Interface design",
-        "heading": "Clear alerts",
-        "text": "Each alert says what went wrong and jumps to the affected device. It works in English, Chinese and Malay.",
-        "picture": {
-          "src": "/projects/network-alerts.webp",
-          "alt": "List of alerts, with a failed switch in red at the top",
-          "width": 780,
-          "height": 1060
-        }
-      },
-      {
-        "skill": "Data visualization",
-        "heading": "Floor by floor",
-        "text": "Floor plans, a network map and a live chart. The floor with a failed device stands out in red. The data is simulated.",
-        "picture": {
-          "src": "/projects/network-floors.webp",
-          "alt": "Four floors of a building, with one device down on floor 3",
-          "width": 780,
-          "height": 1060
-        }
+        "heading": "Before it becomes dangerous",
+        "text": "Heat and gas build up slowly, and people often notice too late. In places like a kitchen, that can mean a fire. A simple meter only shows a number. This device starts the fan early, and sounds the alarm if it gets worse."
       }
     ],
-    "steps": [
-      {
-        "name": "Detect",
-        "text": "The alert list shows what failed and when."
-      },
-      {
-        "name": "Locate",
-        "text": "One click opens the device, with its floor, rack and address."
-      },
-      {
-        "name": "Trace",
-        "text": "The network map shows what is connected to it."
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Go straight to it",
-        "text": "When the network fails, work stops. An IT team can see what failed and on which floor."
-      }
-    ]
+    "next": "Phone alerts for dangerous levels, then a flame sensor and a sprinkler to fight a fire that has already started."
   }
 ]

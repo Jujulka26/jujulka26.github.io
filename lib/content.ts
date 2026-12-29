@@ -68,11 +68,11 @@ export const projectSchema = z
     kind: text,
     summary: text,
     stack: z.array(text).min(1),
-    demo: z.enum(["swipe", "matching", "pipeline", "shapes", "monitor", "website"]).optional(),
+    demo: z.enum(["swipe", "matching", "pipeline", "shapes", "monitor", "bus"]).optional(),
     code: link.optional(),
     live: z.strictObject({ label: text, url: link }).optional(),
     image: z.strictObject({ src: file, alt: text }).optional(),
-    /** Picture for the row of all projects, 3:2. Without one, the row uses `image` or draws the demo. */
+    /** Picture for the small cards and the row of all projects, 3:2. Without one, they use `image` or draw the demo. */
     card: file.optional(),
     highlights: z.array(highlightSchema).min(1).max(3),
     steps: z.array(z.strictObject({ name: text, text })).min(2).max(5),
@@ -82,8 +82,7 @@ export const projectSchema = z
     /** What you did yourself, for a project made with a team. */
     part: text.optional(),
     next: text.optional(),
-  })
-  .refine((p) => p.demo !== "website" || (p.live && p.image), "The website demo needs both live and image");
+  });
 
 export const skillGroupSchema = z.strictObject({ group: text, skills: z.array(text).min(1) });
 

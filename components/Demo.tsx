@@ -1,22 +1,22 @@
 import Image from "next/image";
 import type { Project } from "@/lib/content";
 import { publicFile } from "@/lib/site";
+import { Bus } from "./demos/Bus";
 import { Matching } from "./demos/Matching";
 import { Monitor } from "./demos/Monitor";
 import { Pipeline } from "./demos/Pipeline";
 import { Shapes } from "./demos/Shapes";
 import { Swipe } from "./demos/Swipe";
-import { Website } from "./demos/Website";
 import { Shared } from "./Shared";
 
-function Content({ project: { demo, name, live, image } }: { project: Project }) {
+function Content({ project: { demo, image } }: { project: Project }) {
   switch (demo) {
     case "swipe": return <Swipe />;
     case "matching": return <Matching />;
     case "pipeline": return <Pipeline />;
     case "shapes": return <Shapes />;
+    case "bus": return <Bus />;
     case "monitor": return <Monitor />;
-    case "website": return live && image && <Website name={name} url={live.url} image={image} />;
     default: return image && <Image className="picture" src={publicFile(image.src)} alt={image.alt} width={1280} height={800} />;
   }
 }

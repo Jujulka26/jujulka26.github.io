@@ -37,7 +37,7 @@
 
 | Project page | Results | Dark, with the settings menu |
 |---|---|---|
-| ![Counselor Matching page with its demo](docs/demo.webp) | ![Table that compares the machine learning models](docs/results.webp) | ![PawPal page in Dark with the settings menu open](docs/dark.webp) |
+| ![Client-Counselor Matching page with its demo](docs/demo.webp) | ![Table that compares the machine learning models](docs/results.webp) | ![PawPal page in Dark with the settings menu open](docs/dark.webp) |
 
 ## Demos
 
@@ -45,12 +45,12 @@ The demos run in the browser and need no server. They are simplified versions of
 
 | Project | What to try |
 |---|---|
-| [Counselor Matching](https://jujulka26.github.io/portfolio/projects/counselor-matching) | Choose a topic, an approach and a session type, and see the ranking change |
-| [PawPal](https://jujulka26.github.io/portfolio/projects/pawpal) | Swipe to adopt a pet or pass |
+| [Client-Counselor Matching](https://jujulka26.github.io/portfolio/projects/counselor-matching) | Choose a topic, an approach and a session type, and see the ranking change |
+| [GitBus](https://jujulka26.github.io/portfolio/projects/gitbus) | Wait at a stop, open the app, and see where the bus is and how long it will take |
 | [K8s Pipeline](https://jujulka26.github.io/portfolio/projects/k8s-pipeline) | Push code, or break a test first and see the release stop |
+| [PawPal](https://jujulka26.github.io/portfolio/projects/pawpal) | Swipe to adopt a pet or pass |
 | [NeuroNurture](https://jujulka26.github.io/portfolio/projects/neuronurture) | Drag each shape to its outline |
-| [Indoor Monitor](https://jujulka26.github.io/portfolio/projects/indoor-monitor) | Raise the temperature or gas until the fan and buzzer start |
-| [Network Dashboard](https://jujulka26.github.io/portfolio/projects/network-dashboard) | Open the full prototype inside the page |
+| [Indoor Monitor](https://jujulka26.github.io/portfolio/projects/indoor-monitor) | Raise the gas or heat in a kitchen until the fan and the alarm start |
 
 ## How it works
 
