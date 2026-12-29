@@ -1,7 +1,7 @@
-/* A project page under its demo: three things side by side, how it works, then results with the words on the left and the proof on the right. */
+/* A project page under its demo: two or three highlights side by side, all the same width, and two stand further apart, how it works, then results with the words on the left and the proof on the right. */
 .sections { padding: clamp(4rem, 6vw, 6rem) 0; }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); margin-bottom: clamp(4rem, 6vw, 6rem); }
-.three li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.highlights { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); justify-content: space-evenly; column-gap: var(--gap); margin-bottom: clamp(4rem, 6vw, 6rem); }
+.highlights li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 .frame { display: grid; grid-template: auto 1fr / minmax(0, 1fr); background: var(--panel); border-radius: var(--radius-large); box-shadow: var(--panel-shadow); overflow: clip; }
 .frame::before { content: ""; grid-area: 1 / 1 / span 2; aspect-ratio: 780 / 1060; } /* the shape of a phone screen, or taller when the words need it */
 .frame img { grid-area: 1 / 1; width: 100%; height: auto; }
@@ -14,18 +14,23 @@
 .frame .large dt { font-size: clamp(3.6rem, 5.4vw, 5.2rem); }
 .frame .large { gap: 0.1rem; padding: 0.6rem 0; }
 .frame dd { font-size: 1.0625rem; line-height: 1.4; text-wrap: pretty; }
-.three p { max-width: 36ch; margin-top: 0.7rem; font-size: 1.125rem; line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
-.three .skill { margin: 1.7rem 0 0.5rem; font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--accent); }
+.highlights p { max-width: 36ch; margin-top: 0.7rem; font-size: 1.125rem; line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
+.highlights .skill { margin: 1.7rem 0 0.5rem; font-size: 1rem; line-height: 1.4; font-weight: 600; color: var(--accent); }
 .sections section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 6vw, 6rem); align-items: start; margin-bottom: clamp(3.5rem, 6vw, 6rem); padding-top: 1.8rem; border-top: 1px solid var(--line); }
 .sections h2 { font-size: clamp(1.75rem, 2.4vw, 2.3rem); font-weight: 500; text-wrap: balance; }
 .sections section p { max-width: 38ch; margin-top: 0.9rem; font-size: 1.1875rem; line-height: 1.55; color: var(--text-soft); text-wrap: pretty; }
 .sections .note { font-size: 1rem; }
 .sections .statement > div { display: contents; }
 .sections .statement p { max-width: 44ch; margin-top: 0; font-size: 1.3rem; line-height: 1.45; color: var(--text); }
-.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.8rem; margin: 1.8rem 0 clamp(4rem, 6vw, 6rem); }
-.steps li { padding-top: 1rem; border-top: 2px solid var(--accent); }
-.steps h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 600; }
-.steps p { max-width: 34ch; margin-top: 0.4rem; font-size: 1.0625rem; line-height: 1.5; color: var(--text-soft); text-wrap: pretty; }
+/* How it works: boxes that point to the next step. --point is how far the tip reaches. The box is the outline, and ::before is the paper inside it. */
+.steps { --point: 1.4rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 1.8rem 0 clamp(4rem, 6vw, 6rem); }
+.steps li { --shape: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%, var(--point) 50%); position: relative; isolation: isolate; padding: 1.5rem calc(var(--point) + 0.3rem) 1.7rem calc(var(--point) + 1rem); background: var(--text); clip-path: var(--shape); }
+.steps li:not(:last-child) { margin-right: calc(5px - var(--point)); }
+.steps li:first-child { --shape: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%); padding-left: 1.3rem; }
+.steps li::before { content: ""; position: absolute; z-index: -1; inset: 2px 2.6px; background: var(--panel); clip-path: var(--shape); }
+.steps li:first-child::before { left: 2px; }
+.steps h3 { font-size: 2rem; line-height: 1; font-weight: 600; }
+.steps p { margin-top: 0.6rem; font-size: 1.125rem; line-height: 1.4; text-wrap: pretty; }
 .outcomes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.8rem; }
 .outcomes dt { font-size: clamp(1.6rem, 2vw, 1.9rem); line-height: 1.1; font-weight: 600; }
 .outcomes dd { max-width: 28ch; margin-top: 0.7rem; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
@@ -42,12 +47,16 @@
 .line { display: grid; grid-template-columns: 9rem minmax(0, 62ch); padding: 1.2rem 0; border-top: 1px solid var(--line); font-size: 1.125rem; line-height: 1.55; }
 
 @media (max-width: 900px) {
-  .three { grid-template-columns: minmax(0, 1fr); }
-  .three li + li { margin-top: 3rem; }
+  .highlights { grid-template: none / minmax(0, 1fr); grid-auto-flow: row; }
+  .highlights li + li { margin-top: 3rem; }
   .frame:not(:has(img))::before { display: none; }
   .frame dl > div { padding: 1.5rem 0; }
-  .steps { grid-auto-flow: row; gap: 1.4rem; }
-  .steps p { max-width: 60ch; }
+  .steps { --point: 1rem; grid-auto-flow: row; }
+  .steps li { --shape: polygon(0 0, 50% var(--point), 100% 0, 100% calc(100% - var(--point)), 50% 100%, 0 calc(100% - var(--point))); padding: calc(var(--point) + 0.8rem) 1.2rem calc(var(--point) + 0.9rem); }
+  .steps li:not(:last-child) { margin: 0 0 calc(5px - var(--point)); }
+  .steps li:first-child { --shape: polygon(0 0, 100% 0, 100% calc(100% - var(--point)), 50% 100%, 0 calc(100% - var(--point))); padding-left: 1.2rem; }
+  .steps li:last-child { --shape: polygon(0 0, 50% var(--point), 100% 0, 100% 100%, 0 100%); }
+  .steps li::before { inset: 2px; }
   .sections section { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; }
   .sections section p { max-width: 60ch; }
   .sections .statement { row-gap: 0.9rem; }

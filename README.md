@@ -24,7 +24,7 @@
 </div>
 
 
-[![Home page with the title Software made with someone in mind](docs/home.webp)](https://jujulka26.github.io/portfolio/)
+[![Home page with the title I build software around people](docs/home.webp)](https://jujulka26.github.io/portfolio/)
 
 ## Features
 
