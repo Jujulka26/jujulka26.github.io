@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { basePath } from "./lib/site";
 
-// Built as plain files, so any host can serve it. GitHub Pages serves it from a folder, set by BASE_PATH.
+// Built as plain files, so any host can serve it. Set BASE_PATH when a host serves it from a folder.
 const nextConfig: NextConfig = {
   output: "export",
   basePath,

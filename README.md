@@ -5,7 +5,7 @@
 **The personal site of Wee Jun Jeang, where every project can be tried on the page**
 
 <p>
-  <a href="https://github.com/Jujulka26/portfolio/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/Jujulka26/portfolio/deploy.yml?branch=main&style=flat-square&label=Deploy"></a>
+  <a href="https://github.com/Jujulka26/jujulka26.github.io/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/Jujulka26/jujulka26.github.io/deploy.yml?branch=main&style=flat-square&label=Deploy"></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white">
   <img alt="React 19" src="https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="https://jujulka26.github.io/portfolio/"><b>Visit the site</b></a> ·
+  <a href="https://jujulka26.github.io/"><b>Visit the site</b></a> ·
   <a href="#demos">Demos</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#getting-started">Getting started</a> ·
@@ -24,7 +24,7 @@
 </div>
 
 
-[![Home page with the title I build software around people](docs/home.webp)](https://jujulka26.github.io/portfolio/)
+[![Home page with the title I build software around people](docs/home.webp)](https://jujulka26.github.io/)
 
 ## Features
 
@@ -45,12 +45,12 @@ The demos run in the browser and need no server. They are simplified versions of
 
 | Project | What to try |
 |---|---|
-| [Client-Counselor Matching](https://jujulka26.github.io/portfolio/projects/counselor-matching) | Choose a topic, an approach and a session type, and see the ranking change |
-| [GitBus](https://jujulka26.github.io/portfolio/projects/gitbus) | Wait at a stop, open the app, and see where the bus is and how long it will take |
-| [K8s Pipeline](https://jujulka26.github.io/portfolio/projects/k8s-pipeline) | Push code, or break a test first and see the release stop |
-| [PawPal](https://jujulka26.github.io/portfolio/projects/pawpal) | Swipe to adopt a pet or pass |
-| [NeuroNurture](https://jujulka26.github.io/portfolio/projects/neuronurture) | Drag each shape to its outline |
-| [Indoor Monitor](https://jujulka26.github.io/portfolio/projects/indoor-monitor) | Raise the gas or heat in a kitchen until the fan and the alarm start |
+| [Client-Counselor Matching](https://jujulka26.github.io/projects/counselor-matching) | Choose a topic, an approach and a session type, and see the ranking change |
+| [GitBus](https://jujulka26.github.io/projects/gitbus) | Wait at a stop, open the app, and see where the bus is and how long it will take |
+| [K8s Pipeline](https://jujulka26.github.io/projects/k8s-pipeline) | Push code, or break a test first and see the release stop |
+| [PawPal](https://jujulka26.github.io/projects/pawpal) | Swipe to adopt a pet or pass |
+| [NeuroNurture](https://jujulka26.github.io/projects/neuronurture) | Drag each shape to its outline |
+| [Indoor Monitor](https://jujulka26.github.io/projects/indoor-monitor) | Raise the gas or heat in a kitchen until the fan and the alarm start |
 
 ## How it works
 
@@ -75,8 +75,8 @@ flowchart LR
 You need Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/Jujulka26/portfolio.git
-cd portfolio
+git clone https://github.com/Jujulka26/jujulka26.github.io.git
+cd jujulka26.github.io
 npm install
 npm run dev
 ```
